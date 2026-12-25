@@ -39,14 +39,16 @@ import {
 export const GATEWAY_WALLET_ADDRESS = "0x0077777d7EBA4688BDeF3E311b846F25870A19B9";
 export const GATEWAY_MINTER_ADDRESS = "0x0022222ABE238Cc2C7Bb1f21003F0a260052475B";
 
-const arcRpcKey = process.env.ARC_TESTNET_RPC_KEY || 'c0ca2582063a5bbd5db2f98c139775e982b16919';
+const arcRpcBase = "https://rpc.testnet.arc.io";
+const arcRpcKey = process.env.ARC_TESTNET_RPC_KEY?.trim();
+const arcRpcUrl = arcRpcKey ? `${arcRpcBase}/${arcRpcKey}` : arcRpcBase;
 
 export const arcTestnet = {
   id: 5042002,
   name: 'Arc Testnet',
   nativeCurrency: { name: 'USD Coin', symbol: 'USDC', decimals: 6 },
   rpcUrls: {
-    default: { http: [`https://rpc.testnet.arc.network/${arcRpcKey}`] },
+    default: { http: [arcRpcUrl] },
   },
   blockExplorers: {
     default: { name: 'Explorer', url: 'https://explorer.arc.testnet.circle.com' },
